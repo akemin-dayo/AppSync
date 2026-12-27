@@ -88,7 +88,9 @@ static void inject_dylib(const char *name, pid_t pid, const char *dylib) {
 
 	printf("(%s:%d) calling \"%s %s %s\"\n", __FILE__, __LINE__, argv[0], argv[1], argv[2]);
 
-	res = posix_spawn(&child, argv[0], NULL, NULL, argv, (char * const *)_NSGetEnviron());
+	// posix_spawn() is marked __API_UNAVAILABLE(tvos), so it does not compile against the tvOS SDK.
+	// posix_spawnp() is available on all Apple platforms and is behaviourally identical here because argv[0] is always an absolute path (no PATH lookup is performed).
+	res = posix_spawnp(&child, argv[0], NULL, NULL, argv, (char * const *)_NSGetEnviron());
 	assert(res == 0);
 
 	return;
