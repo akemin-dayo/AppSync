@@ -31,7 +31,9 @@ FOUNDATION_EXTERN SInt32 CFUserNotificationReceiveResponse(CFUserNotificationRef
 static int run_posix_spawn(const char *args[]) {
 	pid_t pid;
 	int status;
-	posix_spawn(&pid, args[0], NULL, NULL, (char* const*)args, NULL);
+	// posix_spawn() is marked __API_UNAVAILABLE(tvos), so it does not compile against the tvOS SDK.
+	// posix_spawnp() is available on all Apple platforms and is behaviourally identical here because args[0] is always an absolute path (no PATH lookup is performed).
+	posix_spawnp(&pid, args[0], NULL, NULL, (char* const*)args, NULL);
 	waitpid(pid, &status, 0);
 	return status;
 }
